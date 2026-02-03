@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatX – AI Chat Extra Funkciókkal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      width: 260px;
+      background: #020617;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .btn {
+      background: #1d4ed8;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #2563eb;
+    }
+    .chat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .msg {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      max-width: 70%;
+    }
+    .user {
+      background: #1d4ed8;
+      align-self: flex-end;
+    }
+    .bot {
+      background: #1f2933;
+      align-self: flex-start;
+    }
+    .input-area {
+      display: flex;
+      padding: 15px;
+      gap: 10px;
+      background: #020617;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>⚡ ChatX</h2>
+    <button class="btn" onclick="setMode('normal')">💬 Normál mód</button>
+    <button class="btn" onclick="setMode('dev')">💻 Fejlesztő mód</button>
+    <button class="btn" onclick="setMode('fun')">🎉 Fun mód</button>
+    <button class="btn" onclick="clearChat()">🗑️ Chat törlés</button>
+  </div>
+
+  <div class="chat">
+    <div class="messages" id="messages"></div>
+    <div class="input-area">
+      <input id="input" placeholder="Írj valamit..." />
+      <button class="btn" onclick="send()">Küldés</button>
+    </div>
+  </div>
+
+  <script>
+    let mode = 'normal';
+    const messages = document.getElementById('messages');
+
+    function setMode(m) {
+      mode = m;
+      botMsg('Mód váltva: ' + m);
+    }
+
+    function clearChat() {
+      messages.innerHTML = '';
+    }
+
+    function send() {
+      const input = document.getElementById('input');
+      if (!input.value) return;
+      userMsg(input.value);
+      botReply(input.value);
+      input.value = '';
+    }
+
+    function userMsg(text) {
+      const div = document.createElement('div');
+      div.className = 'msg user';
+      div.innerText = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function botMsg(text) {
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.innerText = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function botReply(text) {
+      let reply = '';
+      if (mode === 'dev') {
+        reply = '💻 Dev mód: ezt a választ API-val vagy backenddel lehetne okosítani.';
+      } else if (mode === 'fun') {
+        reply = '🎉 Fun mód: lol ez menő kérdés volt 😎';
+      } else {
+        reply = '🤖 Normál mód: ezt most csak demo válaszként kapod.';
+      }
+      setTimeout(() => botMsg(reply), 600);
+    }
+  </script>
+</body>
+</html>
